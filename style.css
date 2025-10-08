@@ -1,0 +1,271 @@
+/* Style modern dan responsif untuk aplikasi */
+:root {
+  --bg: #0f172a;
+  --bg-soft: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --primary: #22c55e;
+  --primary-600: #16a34a;
+  --secondary: #3b82f6;
+  --card: #1f2937;
+  --border: #334155;
+  --danger: #ef4444;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  background: linear-gradient(180deg, var(--bg), var(--bg-soft));
+  color: var(--text);
+}
+
+.app-header { padding: 24px; text-align: center; position: relative; }
+.app-header h1 { margin: 0; font-size: 28px; }
+.subtitle { color: var(--muted); margin-top: 6px; }
+
+/* Hamburger */
+.hamburger {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.hamburger span { display: block; width: 18px; height: 2px; background: var(--text); margin: 2px 0; }
+.hamburger:hover { border-color: var(--secondary); }
+
+/* Side menu */
+.side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 280px;
+  background: var(--bg-soft);
+  border-right: 1px solid var(--border);
+  box-shadow: 4px 0 20px rgba(0,0,0,.25);
+  z-index: 9998;
+  padding: 12px;
+}
+.side-menu.hidden { display: none; }
+.side-menu-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.side-menu-content { display: flex; flex-direction: column; gap: 8px; }
+.menu-link {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-link:hover { transform: translateY(-1px); border-color: var(--secondary); }
+
+.app-nav { display: flex; gap: 8px; padding: 12px 24px; flex-wrap: wrap; justify-content: center; }
+.nav-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .2s ease-in-out;
+}
+.nav-btn:hover { transform: translateY(-1px); border-color: var(--secondary); }
+.nav-btn.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(34,197,94,.2); }
+
+.app-main { max-width: 980px; margin: 0 auto; padding: 16px 24px 32px; }
+.section { display: none; }
+.section.visible { display: block; }
+.section h2 { margin: 12px 0 16px; }
+
+/* Hanya tampilkan beranda; sembunyikan section lain bila kelas .only-home ada di body */
+body.only-home .section { display: none !important; }
+body.only-home #section-home { display: block !important; }
+.section.fade-enter {
+  opacity: 0;
+  transform: translateY(8px);
+}
+.section.fade-enter.fade-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity .25s ease, transform .25s ease;
+}
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.form-field { display: flex; flex-direction: column; gap: 6px; }
+label { font-size: 14px; color: var(--muted); }
+input, select {
+  background: var(--bg-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+input::placeholder { color: #6b7280; }
+
+.form-actions { display: flex; gap: 10px; margin-top: 8px; }
+button {
+  border: none;
+  border-radius: 10px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+button.primary { background: var(--primary); color: #0b0f17; font-weight: 600; }
+button.primary:hover { background: var(--primary-600); }
+button.secondary { background: var(--secondary); color: #fff; }
+button.ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+.result-cards, .report-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+}
+.card-title { color: var(--muted); font-size: 13px; }
+.card-value { font-size: 20px; font-weight: 700; margin-top: 4px; }
+.card.emphasis { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(34,197,94,.18); }
+
+.manage-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 12px; margin-bottom: 12px; }
+.manage-content { display: flex; gap: 8px; margin-top: 8px; }
+
+.app-footer { text-align: center; padding: 24px; color: var(--muted); }
+
+/* Utilitas */
+.hidden { display: none !important; }
+
+/* Overlay PIN dihapus setelah migrasi ke autentikasi email/password */
+.error-text { color: var(--danger); min-height: 18px; display: inline-block; }
+
+/* Floating label input */
+.floating-field { position: relative; margin: 10px 0 4px; }
+.floating-field input {
+  width: 100%;
+  padding: 14px 12px 12px;
+}
+.floating-field label {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  color: #9ca3af;
+  font-size: 14px;
+  pointer-events: none;
+  transition: all .15s ease;
+}
+.floating-field input:focus + label,
+.floating-field input:not(:placeholder-shown) + label {
+  top: 2px;
+  transform: none;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Auth panel styles */
+.auth-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  max-width: 520px;
+}
+.auth-tabs { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+.auth-tab { background: transparent; color: var(--text); border: none; font-weight: 600; cursor: pointer; }
+.auth-tab.active { color: var(--text); }
+.tabs-divider { flex: 0 0 1px; height: 20px; background: var(--border); }
+.auth-close { margin-left: auto; background: transparent; border: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+.input-with-toggle { position: relative; }
+.icon-btn { position: absolute; right: 8px; bottom: 8px; background: transparent; border: none; color: var(--muted); cursor: pointer; }
+.auth-bottom { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
+.link-btn { background: transparent; color: var(--secondary); border: none; cursor: pointer; padding: 0; }
+.form-actions.space-between { justify-content: space-between; }
+
+/* Menu overlay for focus trap and backdrop */
+.menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+  z-index: 9997;
+}
+.menu-overlay.hidden { display: none; }
+
+/* Animated side menu */
+.side-menu {
+  transform: translateX(-100%);
+  transition: transform .25s ease-in-out;
+}
+.side-menu.visible {
+  transform: translateX(0);
+}
+
+/* Responsive behavior */
+@media (min-width: 768px) {
+  .side-menu { width: 320px; }
+}
+@media (max-width: 767px) {
+  .app-main { padding-top: 8px; }
+  .side-menu { width: 86%; max-width: 380px; }
+}
+.side-menu-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.side-menu-content { display: flex; flex-direction: column; gap: 8px; }
+.menu-link {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.menu-link:hover { transform: translateY(-1px); border-color: var(--secondary); }
+
+.app-nav { display: flex; gap: 8px; padding: 12px 24px; flex-wrap: wrap; justify-content: center; }
+.nav-btn {
+  appearance: none;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all .2s ease-in-out;
+}
+.nav-btn:hover { transform: translateY(-1px); border-color: var(--secondary); }
+.nav-btn.active { border-color: var(--primary); box-shadow: 0 0 0 2px rgba(34,197,94,.2); }
+
+.app-main { max-width: 980px; margin: 0 auto; padding: 16px 24px 32px; }
+.section { display: none; }
+.section.visible { display: block; }
+.section h2 { margin: 12px 0 16px; }
+
+/* Hanya tampilkan beranda; sembunyikan section lain bila kelas .only-home ada di body */
+body.only-home .section { display: none !important; }
+body.only-home #section-home { display: block !important; }
+.card-subvalue {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 0.5rem;
+  line-height: 1.4;
+}

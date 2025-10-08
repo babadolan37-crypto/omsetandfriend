@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aplikasi Web Penjualan & Operasional</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <button id="hamburger-btn" class="hamburger" aria-label="Menu" aria-controls="side-menu" aria-expanded="false" title="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <h1>Penjualan & Operasional</h1>
+    <p class="subtitle">Input Omset, Absensi, Pembelian, dan Laporan Bulanan</p>
+  </header>
+
+  <div id="menu-overlay" class="menu-overlay hidden" aria-hidden="true"></div>
+  <aside id="side-menu" class="side-menu hidden" aria-label="Menu Navigasi" role="navigation">
+    <div class="side-menu-header">
+      <strong>Menu</strong>
+      <button id="side-menu-close" class="ghost" aria-label="Tutup">Tutup</button>
+    </div>
+    <div class="side-menu-content" role="menu">
+      <button class="menu-link" data-target="section-home">Beranda</button>
+      <button class="menu-link" data-target="section-auth-login">Login</button>
+      <button class="menu-link" data-target="section-sales">Penjualan</button>
+      <button class="menu-link" data-target="section-attendance">Absensi</button>
+      <button class="menu-link" data-target="section-purchase">Pembelian</button>
+      <button class="menu-link" data-target="section-report">Laporan Bulanan</button>
+      <button class="menu-link" data-target="section-items">Kelola Barang</button>
+      <button class="menu-link" data-target="section-dashboard">Dashboard</button>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <!-- Beranda (Landing) -->
+    <section id="section-home" class="section visible">
+      <h2>Beranda</h2>
+      <p>Selamat datang di aplikasi Penjualan & Operasional. Silakan login untuk mengakses fitur.</p>
+    </section>
+
+    <!-- Auth: Login -->
+    <section id="section-auth-login" class="section">
+      <div class="auth-panel" role="dialog" aria-label="Login">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-mode="password">Password</button>
+          <span class="tabs-divider"></span>
+          <button type="button" class="auth-tab" data-mode="phone">Nomor HP</button>
+          <button type="button" class="auth-close" id="auth-close" aria-label="Tutup">×</button>
+        </div>
+        <form id="auth-login-form">
+          <div class="form-field">
+            <label for="auth-login-identifier">Email atau Nomor HP</label>
+            <input type="text" id="auth-login-identifier" placeholder="Masukkan email atau nomor HP" required />
+          </div>
+          <div class="form-field input-with-toggle">
+            <label for="auth-login-password">Password</label>
+            <input type="password" id="auth-login-password" placeholder="Masukkan password" required />
+            <button type="button" id="auth-toggle-pass" class="icon-btn" aria-label="Tampilkan/Sembunyikan Password">👁</button>
+          </div>
+          <div class="form-actions space-between">
+            <button type="submit" class="primary">LOGIN</button>
+            <button type="button" id="auth-to-forgot" class="ghost">Lupa password?</button>
+          </div>
+          <div id="auth-login-error" class="error-text"></div>
+          <div class="auth-bottom">
+            <span>Belum punya akun?</span>
+            <button type="button" id="auth-to-signup" class="link-btn">Daftar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Auth: Signup -->
+    <section id="section-auth-signup" class="section">
+      <h2>Daftar Akun Baru</h2>
+      <form id="auth-signup-form" class="form-grid">
+        <div class="form-field">
+          <label for="signup-name">Nama</label>
+          <input type="text" id="signup-name" placeholder="Nama lengkap" required />
+        </div>
+        <div class="form-field">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" placeholder="email@contoh.com" required />
+        </div>
+        <div class="form-field">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" placeholder="Minimal 6 karakter" required />
+        </div>
+        <div class="form-field">
+          <label for="signup-confirm">Konfirmasi Password</label>
+          <input type="password" id="signup-confirm" placeholder="Ulangi password" required />
+        </div>
+        <div class="form-field" style="align-items:center">
+          <input type="checkbox" id="signup-accept" />
+          <label for="signup-accept">Saya setuju S&K dan Kebijakan Privasi</label>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Buat Akun</button>
+          <button type="button" id="auth-back-to-login" class="ghost">Sudah punya akun? Masuk</button>
+        </div>
+        <div id="auth-signup-error" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- Auth: Verify -->
+    <section id="section-auth-verify" class="section">
+      <h2>Verifikasi Akun</h2>
+      <p>Masukkan kode OTP 6 digit yang dikirim ke email Anda.</p>
+      <form id="auth-verify-form" class="form-grid">
+        <div class="form-field">
+          <label for="verify-otp">Kode OTP</label>
+          <input type="text" id="verify-otp" placeholder="123456" inputmode="numeric" pattern="\d{6}" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Verifikasi</button>
+          <button type="button" id="verify-resend" class="ghost">Kirim Ulang OTP</button>
+        </div>
+        <div id="auth-verify-error" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- Auth: Forgot Password -->
+    <section id="section-auth-forgot" class="section">
+      <h2>Lupa Password</h2>
+      <form id="auth-forgot-form" class="form-grid">
+        <div class="form-field">
+          <label for="forgot-email">Email</label>
+          <input type="email" id="forgot-email" placeholder="email@contoh.com" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Kirim Link Reset</button>
+          <button type="button" id="forgot-back-to-login" class="ghost">Kembali ke Login</button>
+        </div>
+        <div id="auth-forgot-info" class="form-info"></div>
+        <div id="auth-forgot-error" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- Auth: Reset Password -->
+    <section id="section-auth-reset" class="section">
+      <h2>Reset Password</h2>
+      <p>Masukkan token reset dari email lalu setel password baru.</p>
+      <form id="auth-reset-form" class="form-grid">
+        <div class="form-field">
+          <label for="reset-token">Token Reset</label>
+          <input type="text" id="reset-token" placeholder="token-abcdef" required />
+        </div>
+        <div class="form-field">
+          <label for="reset-password">Password Baru</label>
+          <input type="password" id="reset-password" placeholder="Minimal 6 karakter" required />
+        </div>
+        <div class="form-field">
+          <label for="reset-confirm">Konfirmasi Password Baru</label>
+          <input type="password" id="reset-confirm" placeholder="Ulangi password" required />
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Simpan Password</button>
+        </div>
+        <div id="auth-reset-error" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- Onboarding -->
+    <section id="section-onboarding" class="section">
+      <h2>Lengkapi Profil</h2>
+      <form id="onboarding-form" class="form-grid">
+        <div class="form-field">
+          <label for="on-photo-url">URL Foto (opsional)</label>
+          <input type="url" id="on-photo-url" placeholder="https://..." />
+        </div>
+        <div class="form-field">
+          <label for="on-phone">Nomor HP</label>
+          <input type="tel" id="on-phone" placeholder="08xxxxxxxxxx" required />
+        </div>
+        <div class="form-field">
+          <label for="on-role">Peran</label>
+          <select id="on-role" required>
+            <option value="">Pilih Peran</option>
+            <option value="admin">Admin</option>
+            <option value="staff">Staff</option>
+            <option value="owner">Owner</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Selesai</button>
+        </div>
+        <div id="onboarding-error" class="form-error"></div>
+      </form>
+    </section>
+
+    <!-- Halaman Penjualan -->
+    <section id="section-sales" class="section">
+      <h2>Input Omset Penjualan</h2>
+      <form id="sales-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="sales-date">Tanggal</label>
+            <input type="date" id="sales-date" />
+          </div>
+          <div class="form-field">
+            <label for="sales-drink">Nama Minuman/Produk</label>
+            <select id="sales-drink"></select>
+            <small>Kelola nama minuman di menu "Kelola Barang". Harga HPP & Harga Jual diisi per jenis barang.</small>
+          </div>
+          <div class="form-field">
+            <label for="sales-qty">Jumlah Barang Terjual</label>
+            <input type="number" id="sales-qty" min="1" step="1" placeholder="0" />
+          </div>
+          <div class="form-field">
+            <label for="sales-payment">Metode Pembayaran</label>
+            <select id="sales-payment">
+              <option value="">Pilih Metode</option>
+              <option value="QRIS">QRIS</option>
+              <option value="Cash">Cash</option>
+              <option value="GoPay">GoPay</option>
+              <option value="GoFood">GoFood</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary">Simpan Penjualan</button>
+          <button type="button" id="sales-clear-day" class="ghost">Hapus Data Tanggal Ini</button>
+          <button type="button" id="btn-export-sales" class="secondary">Ekspor Penjualan Harian</button>
+        </div>
+      </form>
+      <div class="result-cards">
+        <div class="card emphasis">
+          <div class="card-title">Total Omset Harian</div>
+          <div id="sales-omset" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">QRIS</div>
+          <div id="sales-omset-qris" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Cash</div>
+          <div id="sales-omset-cash" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">GoPay</div>
+          <div id="sales-omset-gopay" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">GoFood</div>
+          <div id="sales-omset-gofood" class="card-value">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman Absensi Manual -->
+    <section id="section-attendance" class="section">
+      <h2>Absensi Manual Karyawan</h2>
+      <hr />
+      <h3>Form Absensi</h3>
+      <form id="attendance-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="attendance-date">Tanggal</label>
+            <input type="date" id="attendance-date" />
+          </div>
+          <div class="form-field">
+            <label for="attendance-employee">Nama Karyawan</label>
+            <select id="attendance-employee"></select>
+          </div>
+          <div class="form-field">
+            <label for="attendance-in">Waktu Masuk</label>
+            <input type="time" id="attendance-in" />
+          </div>
+          <div class="form-field">
+            <label for="attendance-out">Waktu Keluar</label>
+            <input type="time" id="attendance-out" />
+          </div>
+          <div class="form-field">
+            <label for="attendance-note">Keterangan</label>
+            <select id="attendance-note">
+              <option value="Hadir">Hadir</option>
+              <option value="Cuti">Cuti</option>
+              <option value="Sakit">Sakit</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary">Simpan Absensi</button>
+          <button type="button" id="attendance-export" class="secondary">Ekspor Absensi</button>
+        </div>
+      </form>
+
+      <hr />
+      <h3>Daftar Karyawan</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="employee-new-name">Nama Karyawan Baru</label>
+          <input type="text" id="employee-new-name" placeholder="Contoh: Budi" />
+        </div>
+        <div class="form-actions">
+          <button type="button" id="employee-add" class="secondary">Tambah Karyawan</button>
+        </div>
+        <div class="form-actions">
+          <button type="button" id="employee-remove" class="ghost">Hapus Karyawan</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Halaman Pembelian Barang Operasional -->
+    <section id="section-purchase" class="section">
+      <h2>Pembelian Barang Operasional</h2>
+      <form id="purchase-form">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="purchase-date">Tanggal</label>
+            <input type="date" id="purchase-date" />
+          </div>
+          <div class="form-field">
+            <label for="purchase-name">Nama Barang</label>
+            <input type="text" id="purchase-name" placeholder="Contoh: Detergent" />
+          </div>
+          <div class="form-field">
+            <label for="purchase-category">Kategori</label>
+            <input type="text" id="purchase-category" placeholder="Contoh: Operasional" />
+          </div>
+          <div class="form-field">
+            <label for="purchase-qty">Jumlah Barang</label>
+            <input type="number" id="purchase-qty" min="1" step="1" placeholder="0" />
+          </div>
+          <div class="form-field">
+            <label for="purchase-price">Harga Per Barang</label>
+            <input type="number" id="purchase-price" min="0" step="0.01" placeholder="0" />
+          </div>
+          <div class="form-field">
+            <label for="purchase-note">Keterangan</label>
+            <input type="text" id="purchase-note" placeholder="Opsional" />
+          </div>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="primary">Hitung & Simpan Pembelian</button>
+        </div>
+      </form>
+
+      <div class="result-cards">
+        <div class="card emphasis">
+          <div class="card-title">Total Pembelian</div>
+          <div id="purchase-total" class="card-value">Rp 0</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dashboard Penjualan -->
+    <section id="section-dashboard" class="section">
+      <h2>Dashboard Penjualan</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="dash-period">Periode</label>
+          <select id="dash-period">
+            <option value="daily">Harian</option>
+            <option value="monthly">Bulanan</option>
+            <option value="yearly">Tahunan</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="dash-month">Bulan</label>
+          <select id="dash-month"></select>
+        </div>
+        <div class="form-field">
+          <label for="dash-year">Tahun</label>
+          <select id="dash-year"></select>
+        </div>
+      </div>
+
+      <div class="result-cards">
+        <div class="card">
+          <div class="card-title">Total Omset</div>
+          <div id="dash-kpi-omset" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Total Profit</div>
+          <div id="dash-kpi-profit" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Jumlah Transaksi</div>
+          <div id="dash-kpi-orders" class="card-value">0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Total Pembelian Operasional</div>
+          <div id="dash-kpi-purchase" class="card-value">Rp 0</div>
+        </div>
+      </div>
+
+      <div id="dash-chart-daily" class="manage-box"></div>
+      <div id="dash-chart-monthly" class="manage-box" style="margin-top:12px"></div>
+      <div id="dash-chart-yearly" class="manage-box" style="margin-top:12px"></div>
+
+      <div class="form-actions" style="margin-top:12px">
+        <button type="button" id="dash-export-excel" class="secondary">Unduh Excel</button>
+        <button type="button" id="dash-export-pdf" class="secondary">Unduh PDF</button>
+      </div>
+
+      <hr />
+      <h3>Target & Notifikasi</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="dash-target-daily">Target Omset Harian</label>
+          <input type="number" id="dash-target-daily" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div class="form-field">
+          <label for="dash-target-monthly">Target Omset Bulanan</label>
+          <input type="number" id="dash-target-monthly" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div class="form-field">
+          <label for="dash-notify-webhook">Webhook Notifikasi (URL)</label>
+          <input type="url" id="dash-notify-webhook" placeholder="https://example.com/webhook" />
+        </div>
+        <div class="form-field">
+          <label for="dash-auth-signup-url">Auth API Signup URL</label>
+          <input type="url" id="dash-auth-signup-url" placeholder="https://your-api.example.com/signup" />
+        </div>
+        <div class="form-field" style="align-items:center">
+          <label for="dash-notify-enable">Aktifkan Notifikasi</label>
+          <input type="checkbox" id="dash-notify-enable" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" id="dash-save-settings" class="secondary">Simpan Pengaturan</button>
+      </div>
+
+      <hr />
+      <h3>Aktivitas</h3>
+      <div id="dash-login-history" class="manage-box"></div>
+    </section>
+
+    <!-- Laporan Akhir Bulan -->
+    <section id="section-report" class="section">
+      <h2>Laporan Akhir Bulan</h2>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="report-month">Bulan</label>
+          <select id="report-month"></select>
+        </div>
+        <div class="form-field">
+          <label for="report-year">Tahun</label>
+          <select id="report-year"></select>
+        </div>
+      </div>
+      <div class="report-cards">
+        <div class="card">
+          <div class="card-title">Total Omset Bulanan</div>
+          <div id="report-omset" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Total Profit Bulanan</div>
+          <div id="report-profit" class="card-value">Rp 0</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Total Pembelian Barang Operasional</div>
+          <div id="report-purchase" class="card-value">Rp 0</div>
+        </div>
+        <div class="card emphasis">
+          <div class="card-title">Saldo Akhir Bulanan</div>
+          <div id="report-balance" class="card-value">Rp 0</div>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="btn-export" class="secondary">Ekspor ke Excel</button>
+        <button id="btn-export-pdf" class="secondary">Unduh PDF</button>
+      </div>
+    </section>
+
+    <!-- Kelola Barang -->
+    <section id="section-items" class="section">
+      <h2>Kelola Barang</h2>
+      <hr />
+      <h3>Kelola Jenis Barang</h3>
+      <div class="form-grid">
+        <div class="form-field">
+          <label for="settings-item-name">Nama Jenis Barang</label>
+          <input type="text" id="settings-item-name" placeholder="Contoh: Produk A" />
+        </div>
+        <div class="form-field">
+          <label for="settings-item-category">Kategori</label>
+          <input type="text" id="settings-item-category" placeholder="Contoh: Minuman" />
+        </div>
+        <div class="form-field">
+          <label for="settings-item-hpp">HPP per Jenis</label>
+          <input type="number" id="settings-item-hpp" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div class="form-field">
+          <label for="settings-item-price">Harga Jual per Jenis</label>
+          <input type="number" id="settings-item-price" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div class="form-field">
+          <label for="settings-item-discount">Diskon (%)</label>
+          <input type="number" id="settings-item-discount" min="0" step="0.01" placeholder="0" />
+        </div>
+        <div class="form-actions">
+          <button type="button" id="settings-item-add" class="secondary">Tambah Jenis</button>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Nama Jenis</th>
+              <th>Kategori</th>
+              <th>HPP</th>
+              <th>Harga Jual</th>
+              <th>Diskon (%)</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="settings-item-table">
+            <!-- baris jenis barang akan dirender via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>© 2025 - Aplikasi Web Penjualan & Operasional</small>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
